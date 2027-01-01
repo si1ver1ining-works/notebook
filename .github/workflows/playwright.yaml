@@ -1,0 +1,57 @@
+name: Playwright Tests
+
+on:
+  workflow_run:
+    workflows: ["Jest Tests"]
+    types:
+      - completed
+
+jobs:
+  playwright-tests:
+    runs-on: ubuntu-24.04
+    
+    env:
+      APP_ENV: ${{ secrets.APP_ENV }}
+      APP_URL: ${{ secrets.APP_URL }}
+      SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      SMTP_SYSTEM: ${{ secrets.SMTP_SYSTEM }}
+      SERVICE_DOMAIN: ${{ secrets.SERVICE_DOMAIN }}
+      API_KEY: ${{ secrets.API_KEY }}
+      NEXT_PUBLIC_APP_URL: ${{ secrets.NEXT_PUBLIC_APP_URL }}
+      NEXT_PUBLIC_GOOGLE_ANALYTICS_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v3
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright with dependencies
+        run: npx playwright install --with-deps
+
+      - name: Start application server
+        run: npm run dev &
+        
+      - name: Wait for server to be ready
+        run: sleep 10
+
+      - name: Check server status
+        run: curl -I ${{ secrets.APP_URL }}
+
+      - name: Install MailDev
+        run: npm install -g maildev
+
+      - name: Start MailDev
+        run: maildev --smtp=1025 --web=1080 &
+
+      - name: Run Playwright tests
+        run: npx playwright test --grep-invert='vrt.spec.ts'

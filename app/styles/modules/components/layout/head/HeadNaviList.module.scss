@@ -1,0 +1,16 @@
+@use '../../../../partials/helper' as h;
+
+/* #################################################################################################### HeadNaviList */
+
+.module {
+    display: flex;
+}
+
+.link {
+    display: inline-block;
+    padding: 5px 10px;
+    text-decoration: none;
+    @include h.action {
+        text-decoration: underline;
+    }
+}

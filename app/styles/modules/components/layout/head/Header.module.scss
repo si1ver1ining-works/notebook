@@ -1,0 +1,21 @@
+@use '../../../../partials/helper' as h;
+
+/* #################################################################################################### Header */
+
+.module {
+   padding-top: clamp(20px, h.fluid(320px, 768px, 20px, 40px), 40px);
+}
+
+.inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav { // グローバルナビ
+    display: none;
+    @include h.media(h.$breakPoint_m) {
+        display: flex;
+        align-items: center;
+    }
+}

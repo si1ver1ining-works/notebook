@@ -1,0 +1,44 @@
+@use 'helper' as h;
+
+/* #################################################################################################### CSSカスタムプロパティ */
+
+:root {
+    --font-regular: #{h.rem(14px)};
+    --color-notebook: rgb(56, 24, 26); // #38181a
+    --color-sketchbook: rgb(24, 27, 57); // #181b39
+    --color-x-twitter: rgb(0, 0, 0); // #000
+    --color-facebook: rgb(59, 89, 152); // #3b5998
+    --color-rss: rgb(242, 101, 34); // #f26522
+    --color-success: rgb(0, 187, 0); // #0b0
+    --color-error: rgb(255, 0, 0); // #f00
+    --color-mark: rgb(255, 255, 0); // #ff0
+    --color-black-1: rgb(0, 0, 0); // #000
+    --color-black-2: rgb(51, 51, 51); // #333
+    --color-gray-1: rgb(85, 85, 85); // #555
+    --color-gray-2: rgb(136, 136, 136); // #888
+    --color-gray-3: rgb(153, 153, 153); // #999
+    --color-lightgray-1: rgb(170, 170, 170); // #aaa
+    --color-lightgray-2: rgb(187, 187, 187); // #bbb
+    --color-lightgray-3: rgb(221, 221, 221); // #ddd
+    --color-lightgray-4: rgb(238, 238, 238); // #eee
+    --color-white-1: rgb(241, 241, 241); // #f1f1f1
+    --color-white-2: rgb(251, 251, 251); // #fbfbfb
+    --color-white-3: rgb(255, 255, 255); // #fff
+    @include h.media(h.$breakPoint_m) {
+        --font-regular: #{h.rem(16px)};
+    }
+    &[data-theme="dark"] {
+        --color-black-1: rgb(255, 255, 255); // #fff
+        --color-black-2: rgb(204, 204, 204); // #ccc
+        --color-gray-1: rgb(204, 204, 204); // #ccc
+        --color-gray-2: rgb(170, 170, 170); // #aaa
+        --color-gray-3: rgb(153, 153, 153); // #999
+        --color-lightgray-1: rgb(136, 136, 136); // #888
+        --color-lightgray-2: rgb(119, 119, 119); // #777
+        --color-lightgray-3: rgb(119, 119, 119); // #777
+        --color-lightgray-4: rgb(102, 102, 102); // #666
+        --color-white-1: rgb(85, 85, 85); // #555
+        --color-white-2: rgb(68, 68, 68); // #444
+        --color-white-3: rgb(34, 34, 34); // #222
+    }
+}

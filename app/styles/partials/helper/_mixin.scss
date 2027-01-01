@@ -1,0 +1,54 @@
+// #################################################################################################### ミックスイン
+
+// ---------------------------------------------------------------------------------------------------- CSSハック
+
+// Google Chrome
+@mixin chrome {
+	@at-root & _:lang(x)::-internal-media-controls-overlay-cast-button, :root & {
+		@content;
+	}
+}
+
+// Microsoft Edge
+@mixin edge {
+	@at-root & _:-ms-lang(x)::backdrop, :root & {
+		@content;
+	}
+}
+
+// Mozilla Firefox
+@mixin firefox {
+	@at-root & _:lang(x)::-moz-placeholder, :root & {
+		@content;
+	}
+}
+
+// Apple Safari
+@mixin safari {
+	@at-root & _:lang(x)+_:-webkit-full-screen-document, :root & {
+		@content;
+	}
+}
+
+// ---------------------------------------------------------------------------------------------------- ＠メディア
+
+// メディアクエリ
+@mixin media($_breakPoint, $_min_or_max: min, $_width_or_height: width) { // モバイルファースト
+	@media screen and (#{$_min_or_max}-#{$_width_or_height}: $_breakPoint) {
+		@content;
+	}
+}
+
+// アクション制御
+@mixin action($_focus-visible: on) { // on | off
+	@media (any-hover: hover) {
+		&:hover {
+			@content;
+		}
+	}
+	@if ($_focus-visible == on) { // フォーカス対象（a[href], area[href], input, select, textarea, button, details, summary, iframe, object, embed, [contenteditable], [tabindex]）
+        &:focus-visible {
+            @content;
+        }
+	}
+}

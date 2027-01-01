@@ -1,0 +1,19 @@
+@use '../../../../partials/helper' as h;
+
+/* #################################################################################################### SubItemTag */
+
+.list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-right: 5px;
+    padding-left: 5px;
+}
+
+.link {
+    padding: 5px 10px;
+	text-decoration: none;
+    @include h.action {
+        background-color: var(--color-white-1);
+    }
+}

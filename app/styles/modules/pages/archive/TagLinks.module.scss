@@ -1,0 +1,25 @@
+@use '../../../partials/helper' as h;
+
+/* #################################################################################################### TagLinks */
+
+.module {
+    &:not(:last-child) {
+        &::after {
+            content: '/';
+        }
+    }
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    height: var(--meta-height);
+    padding-right: 0.4em;
+    padding-left: 0.4em;
+    outline-offset: -1px;
+    text-decoration: none;
+    white-space: nowrap;
+    @include h.action {
+        text-decoration: underline;
+    }
+}

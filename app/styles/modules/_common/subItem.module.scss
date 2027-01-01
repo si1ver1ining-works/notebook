@@ -1,0 +1,34 @@
+@use '../../partials/helper' as h;
+
+/* #################################################################################################### サイドバーの項目 */
+
+.module {
+	margin-bottom: 40px;
+    @include h.media(h.$breakPoint_m) {
+        margin-bottom: 60px;
+    }
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    height: 2em;
+    margin-bottom: 0.75em;
+    padding-right: 15px; // 横幅固定
+    padding-left: 15px; // 横幅固定
+	background-color: var(--color-gray-1);
+    box-shadow: 0 0.2em 0.2em black;
+	color: var(--color-white-3);
+	font-size: h.rem(18px);
+	line-height: 1.5;
+    @include h.media(h.$breakPoint_m) {
+        font-size: h.rem(20px);
+    }
+    [data-theme="dark"] & {
+        box-shadow: 0 0.2em 0.2em gray;
+        color: var(--color-white-2);
+        font-weight: 700;
+    }
+}

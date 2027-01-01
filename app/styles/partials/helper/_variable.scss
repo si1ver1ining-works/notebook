@@ -1,0 +1,18 @@
+// #################################################################################################### グローバル変数
+
+// ディレクトリパス
+$_documentRoot: '/';
+$imgDir: $_documentRoot + 'public/img/';
+
+// ブレイクポイント
+$breakPoint_s: 480px;
+$breakPoint_m: 768px;
+$breakPoint_l: 1024px;
+
+// コンテンツサイズ
+$minContentSize: 320px;
+$maxContentSize: 1200px;
+
+// フォントサイズ
+$rootFontBase: 16px;
+$rootFontSize: 1rem;

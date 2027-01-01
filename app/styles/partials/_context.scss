@@ -1,0 +1,79 @@
+@use 'helper' as h;
+
+/* #################################################################################################### コンテキスト */
+
+/**
+ * キーボード制御の無効化対応（JS制御）
+ */
+[inert] {
+    pointer-events: none;
+    user-select: none;
+    cursor: default;
+    * {
+        user-select: none;
+    }
+}
+
+/**
+ * テキストのハイライト調整
+ */
+*::selection {
+	background-color: var(--color-gray-1);
+	color: var(--color-white-3);
+}
+
+/**
+ * プレースホルダーの配色
+ */
+::placeholder {
+	color: var(--color-gray-3) !important;
+}
+
+/**
+ * モーションの無効化対応（OS制御）
+ */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/**
+ * ドロワーメニュー展開時の背面固定（JS制御）
+ */
+body:has(#page[inert]) {
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+/**
+ * 404ページ対応
+ */
+main:has(.not-found) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;
+    text-align: center;
+    font-size: var(--font-regular);
+    h1 {
+        font-size: h.rem(22px);
+        @include h.media(h.$breakPoint_m) {
+            font-size: h.rem(26px);
+        }
+    }
+    p {
+        margin-top: 1em;
+    }
+    a {
+        display: inline-block;
+        margin-top: 5em;
+        @include h.action {
+            text-decoration: none;
+        }
+    }
+}

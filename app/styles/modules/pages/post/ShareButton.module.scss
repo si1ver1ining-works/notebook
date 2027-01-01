@@ -1,0 +1,46 @@
+@use '../../../partials/helper' as h;
+
+/* #################################################################################################### ShareButton */
+
+.module {
+	display: inline-flex;
+    justify-content: center;
+    align-items: center;
+	position: relative;
+    top: 0;
+    width: 5em;
+    height: 1.875em;
+	border-radius: 0.2em;
+    transition: background-color 0.1s ease, filter 0.1s ease;
+    outline-offset: 1px;
+	text-decoration: none;
+    font-size: var(--font-regular);
+    &:global(.x-twitter) {
+        background-color: var(--color-x-twitter);
+        box-shadow: 0 0.1875em color-mix(in srgb, var(--color-x-twitter) 65%, white);
+        @include h.action {
+            background-color: color-mix(in srgb, var(--color-x-twitter) 80%, white);
+            box-shadow: 0 0.1875em color-mix(in srgb, var(--color-x-twitter) 60%, white);
+        }
+    }
+    &:global(.facebook) {
+        margin-left: 10px;
+        background-color: var(--color-facebook);
+        box-shadow: 0 0.1875em color-mix(in srgb, var(--color-facebook) 80%, var(--color-black-1));
+        @include h.action {
+            filter: brightness(1.15);
+        }
+    }
+    &:global(.x-twitter),
+    &:global(.facebook) {
+        &:active {
+            top: 0.1875em;
+            transition: none;
+            box-shadow: none;
+        }
+    }
+}
+
+.icon {
+	color: white;
+}

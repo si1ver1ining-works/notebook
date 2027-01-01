@@ -1,0 +1,64 @@
+@use "sass:math";
+@use "sass:meta";
+@use "variable" as v;
+
+// #################################################################################################### ユーザー定義関数
+
+// 単位の除去（相互同単位の除算で単位が出力しない仕組みを利用）
+@function stripUnit($_num) { // 単位有りの数値
+	@if meta.type-of($_num) == 'number' and not math.is-unitless($_num) {
+		@return math.div($_num, $_num * 0 + 1);
+	}
+	@return $_num;
+}
+
+// フルードサイズ
+@function fluid($_minViewport, $_maxViewport, $_minSize, $_maxSize) { // ※単位「px」
+	$_rangeRate: 100 * math.div(($_maxSize - $_minSize), ($_maxViewport - $_minViewport)); // 範囲指定の比率
+	@return calc(#{$_minSize} + ((1vw - (#{$_minViewport} / 100)) * #{$_rangeRate}));
+}
+
+// remサイズ
+@function rem($_size) { // ※単位「px」
+    $_remSize: calc((#{stripUnit($_size)} / #{stripUnit(v.$rootFontBase)}) * 1rem);
+    @return $_remSize;
+}
+
+// emサイズ
+@function em($_base, $_size) { // ※単位「px」
+	$_emSize: calc((#{stripUnit($_size)} / #{stripUnit($_base)}) * 1em);
+	@return $_emSize;
+}
+
+// vwサイズ
+@function vw($_viewport, $_size) { // ※単位「px」
+	$_vwSize: calc((#{stripUnit($_size)} / #{stripUnit($_viewport)}) * 100vw);
+	@return $_vwSize;
+}
+
+// vhサイズ
+@function vh($_viewport, $_size) { // ※単位「px」
+	$_vhSize: calc((#{stripUnit($_size)} / #{stripUnit($_viewport)}) * 100vh);
+	@return $_vhSize;
+}
+
+// パーセンテージ
+@function percent($_parent, $_size) { // ※単位「px」
+	$_percentSize: calc((#{stripUnit($_size)} / #{stripUnit($_parent)}) * 100%); // $_parent : $_size
+	@return $_percentSize;
+}
+
+// トラッキング
+@function tracking($_num) { // ※単位無しの数値
+	@if meta.type-of($_num) != 'number' {
+		@error 'tracking の引数は単位無しの数値のみで指定してください。';
+	}
+	$_tracking: math.div($_num, 1000);
+	@return #{$_tracking}em;
+}
+
+// ラインハイト（行送り）
+@function lh($_fontSize, $_rowHeight) { // ※単位「px」
+	$_lineHeight: math.div($_rowHeight, $_fontSize);
+	@return stripUnit($_lineHeight);
+}

@@ -1,0 +1,307 @@
+@use '../../partials/helper' as h;
+
+/* #################################################################################################### リッチエディタ（microCMS） */
+
+.module {
+    font-size: var(--font-regular);
+    > *:first-child {
+        margin-top: 0 !important;
+    }
+    > *:last-child {
+        margin-bottom: 0 !important;
+    }
+}
+
+/**
+ * 見出し
+ */
+.module {
+    > h2, h3, h4, h5 {
+        font-weight: 700;
+    }
+    > h2 {
+        position: relative;
+        margin-top: 2em;
+        margin-bottom: 1em;
+        padding: 0 0 0.5em 1.4em;
+        border-bottom: double 3px var(--color-lightgray-1);
+        font-size: h.rem(18px);
+        line-height: 1.5;
+        @include h.media(h.$breakPoint_m) {
+            font-size: h.rem(22px);
+        }
+        &::before { // 四角形
+            position: absolute;
+            top: calc(((1.5em - 0.778em) / 2) + 1px);
+            left: 0.1em;
+            width: 0.778em;
+            height: 0.778em;
+            background-color: currentColor;
+            content: '';
+        }
+    }
+    h3 {
+        margin-top: 2em;
+        margin-bottom: 1em;
+        font-size: h.rem(16px);
+        line-height: 1.6;
+        @include h.media(h.$breakPoint_m) {
+            font-size: h.rem(20px);
+        }
+    }
+    h4, h5 {
+        margin-top: 2em;
+        margin-bottom: 1.5em;
+        font-size: var(--font-regular);
+    }
+}
+
+/**
+ * 段落
+ */
+.module {
+    p {
+        margin-bottom: 1.5em;
+    }
+}
+
+/**
+ * 太字
+ */
+.module {
+    strong {
+        font-weight: 700;
+    }
+}
+
+/**
+ * 斜体
+ */
+.module {
+    em {
+        font-style: revert;
+    }
+}
+
+/**
+ * 打ち消し線
+ */
+.module {
+    s {
+        text-decoration: revert;
+    }
+}
+
+/**
+ * コード
+ */
+.module {
+    code:not(pre code) {
+        padding: 0.2em 0.4em;
+        border: solid 1px gainsboro;
+        background-color: whitesmoke;
+    }
+}
+
+/**
+ * 区切り線
+ */
+.module {
+    hr {
+        margin-top: 1.5em;
+        margin-bottom: 1.5em;
+        border-color: var(--color-lightgray-4);
+    }
+}
+
+/**
+ * 引用
+ */
+.module {
+    blockquote {
+        font-style: italic;
+        > p::before,
+        > p::after {
+            content: '"';
+        }
+    }
+}
+
+/**
+ * コードブロック
+ */
+.module {
+    pre {
+        overflow: auto;
+        margin-bottom: 1.5em;
+        padding: 1.5em 2em;
+        background-color: var(--color-black-2);
+        @include h.media(h.$breakPoint_m) {
+            padding: 2em 3em;
+        }
+        > code {
+            color: var(--color-white-1);
+        }
+    }
+}
+
+/**
+ * テーブル
+ */
+.module {
+    table {
+        width: 100%;
+        margin-bottom: 1.5em;
+        border-collapse: collapse;
+        tbody {
+            tr {
+                th, td {
+                    padding: 0.5em 0;
+                    border: 1px solid gray;
+                    text-align: center;
+                    p {
+                        margin-bottom: 0;
+                    }
+                }
+                th {
+                    background-color: whitesmoke;
+                }
+            }
+        }
+    }
+}
+
+/**
+ * リスト／番号付きリスト
+ */
+.module {
+    ul, ol {
+        list-style: revert;
+        margin-bottom: 1.5em;
+        padding-left: 1.25em;
+    }
+    li {
+        &:not(:last-child) {
+            margin-bottom: 1em;
+        }
+    }
+}
+
+/**
+ * リンク
+ */
+.module {
+    a {
+        color: revert;
+        cursor: pointer;
+        @include h.action {
+            text-decoration: none;
+        }
+    }
+}
+
+/**
+ * 画像（altの内容で回り込みテキスト対応可））
+ */
+.module {
+    > figure {
+        margin-bottom: 1.5em;
+        &:has(img[alt*="【右画像】"]) {
+            @include h.media(h.$breakPoint_m) {
+                float: right;
+                width: 50%;
+                margin: 0 0 0.2em 1em;
+            }
+        }
+        &:has(img[alt*="【左画像】"]) {
+            @include h.media(h.$breakPoint_m) {
+                float: left;
+                width: 50%;
+                margin: 0 1em 0.2em 0;
+            }
+        }
+    }
+}
+
+/**
+ * カスタムclass
+ */
+.module {
+    :global(.dotted) {
+        border-bottom: dotted 2px currentColor;
+    }
+    :global(.marker) {
+        background-color: var(--color-mark);
+        [data-theme="dark"] & {
+            filter: saturate(0.6);
+            color: black;
+        }
+    }
+}
+
+/**
+ * カスタムブロック
+ * ※ショートコード対応
+ */
+.module {
+    > div {
+        margin-bottom: 1.5em;
+        > *:first-child {
+            margin-top: 0 !important;
+        }
+        > *:last-child {
+            margin-bottom: 0 !important;
+        }
+    }
+}
+
+/**
+ * ボーダーフレーム
+ * ※ショートコード対応
+ */
+.module {
+    > div:global(.frame) {
+        padding: 2em 4%;
+        border: solid 1px var(--color-lightgray-3);
+    }
+}
+
+/**
+ * スクロールリンク
+ * ※ショートコード対応
+ */
+.module {
+    > div:global(.scroll) {
+        margin-top: 2.5em;
+        margin-bottom: 2.5em;
+        > div {
+            display: grid;
+            grid-template-rows: repeat(2, 120px);
+            grid-template-columns: repeat(2, 120px);
+            grid-gap: 20px;
+            justify-content: center;
+            @include h.media(h.$breakPoint_s) {
+                grid-template-rows: auto;
+                grid-template-columns: repeat(4, 1fr);
+                grid-gap: 0;
+                justify-content: space-around;
+            }
+        }
+        button {
+            background-color: white;
+            @include h.media(h.$breakPoint_s) {
+                width: clamp(100px, 80%, 150px);
+                margin-right: auto;
+                margin-left: auto;
+            }
+            img {
+                margin-bottom: 0;
+            }
+            @include h.action {
+                img {
+                    opacity: 0.8;
+                }
+            }
+        }
+    }
+}

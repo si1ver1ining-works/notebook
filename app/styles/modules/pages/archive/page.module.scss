@@ -1,0 +1,36 @@
+@use '../../../partials/helper' as h;
+
+/* #################################################################################################### archive/page */
+
+.module {
+    --item-height: 240px;
+    --meta-height: 25px;
+    @include h.media(h.$breakPoint_m) {
+        --item-height: 300px;
+    }
+}
+
+.title {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 60px;
+    padding: 0 10px;
+    font-weight: 400;
+    font-size: h.rem(22px);
+    @include h.media(h.$breakPoint_m) {
+        margin-bottom: 80px;
+        font-size: h.rem(26px);
+    }
+}
+
+.icon {
+    position: relative;
+    top: 0.45em;
+    margin-right: 0.4em;
+}
+
+.error {
+    display: flex;
+    justify-content: center;
+    font-size: var(--font-regular);
+}

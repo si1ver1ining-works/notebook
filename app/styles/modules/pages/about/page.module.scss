@@ -1,0 +1,61 @@
+@use '../../../partials/helper' as h;
+
+/* #################################################################################################### about/page */
+
+.content {
+	display: flex;
+    flex-direction: column;
+}
+
+.section {
+    margin-top: 40px;
+    &:where(:global(.viewport)) {
+        margin-top: calc(40px - 10px);
+        @include h.media(h.$breakPoint_s) {
+            margin-top: 40px;
+        }
+    }
+    @include h.media(h.$breakPoint_m) {
+        margin-top: 50px;
+    }
+}
+
+.title {
+    margin-bottom: 0.7em;
+    font-weight: 700;
+	font-size: h.rem(22px);
+	line-height: 1.5;
+    @include h.media(h.$breakPoint_m) {
+        font-size: h.rem(24px);
+    }
+}
+
+.text {
+	font-size: var(--font-regular);
+    &:not(:first-of-type) {
+        margin-top: 1em;
+    }
+    a {
+        color: revert;
+        @include h.action {
+            text-decoration: none;
+        }
+    }
+    br {
+        display: none;
+        @include h.media(h.$breakPoint_m) {
+            display: inline;
+        }
+    }
+}
+
+.image {
+    width: min(100%, (600px + (40px * 2)));
+    margin: min(10%, 50px) auto;
+    padding-right: 40px;
+    padding-left: 40px;
+    @include h.media(h.$breakPoint_m) {
+        margin-top: 60px;
+        margin-bottom: 60px;
+    }
+}

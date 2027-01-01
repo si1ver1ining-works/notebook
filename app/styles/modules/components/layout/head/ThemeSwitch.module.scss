@@ -1,0 +1,75 @@
+@use '../../../../partials/helper' as h;
+
+/* #################################################################################################### ThemeSwitch */
+
+.module { // ダークモード
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    @include h.media(h.$breakPoint_m) {
+        flex-direction: column;
+        width: 30px;
+        height: auto;
+        padding-top: 0.6em;
+        padding-bottom: 0.6em;
+        transition: background-color 0.1s ease;
+        background-color: color-mix(in srgb, black 40%, transparent);
+        font-size: h.rem(14px);
+    }
+    @include h.action {
+        @include h.media(h.$breakPoint_m) {
+            background-color: color-mix(in srgb, black 60%, transparent);
+        }
+    }
+    [data-theme="dark"] & {
+        @include h.media(h.$breakPoint_m) {
+            border: solid 1px var(--color-lightgray-2);
+            border-right: none;
+            transition: box-shadow 0.1s ease;
+            box-shadow: 0 0 5px var(--color-gray-3);
+        }
+        @include h.action {
+            @include h.media(h.$breakPoint_m) {
+                box-shadow: 0 0 10px var(--color-gray-3);
+            }
+        }
+    }
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+    @include h.media(h.$breakPoint_m) {
+        position: relative;
+        left: -0.05em;
+        width: 1em;
+        height: 1em;
+        margin-bottom: 0.4em;
+    }
+    g {
+        fill: var(--color-gray-1);
+        @include h.media(h.$breakPoint_m) {
+            fill: var(--color-white-3);
+        }
+        [data-theme="dark"] & {
+            fill: yellow;
+        }
+    }
+}
+
+.label {
+    display: none;
+    @include h.media(h.$breakPoint_m) {
+        display: inline-block;
+        color: var(--color-white-3);
+        letter-spacing: 0.05em;
+        writing-mode: vertical-rl;
+    }
+    [data-theme="dark"] & {
+        @include h.media(h.$breakPoint_m) {
+            color: var(--color-gray-2);
+        }
+    }
+}

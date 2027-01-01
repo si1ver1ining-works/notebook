@@ -1,0 +1,24 @@
+@use '../../../../partials/helper' as h;
+
+/* #################################################################################################### DrawerOpenButton */
+
+.module {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    @include h.media(h.$breakPoint_m) {
+        display: none;
+    }
+}
+
+.icon {
+    /**
+     * Safariのwebkit対策
+     * 下記のとおりスタイルを反映するためには、svg要素にwidthとheightプロパティの指定が必要
+     */
+    g {
+        stroke: var(--color-gray-1);
+    }
+}

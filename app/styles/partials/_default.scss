@@ -1,0 +1,114 @@
+@use 'helper' as h;
+
+/* #################################################################################################### デフォルトスタイル */
+
+html {
+    overflow-x: auto;
+    height: 100%;
+    font-size: h.$rootFontSize;
+}
+
+body {
+    min-width: h.$minContentSize;
+    height: 100%;
+    background-color: var(--color-white-3);
+	color: var(--color-gray-1);
+    text-align: justify;
+    font-family: 'Helvetica Neue', 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Meiryo', sans-serif;
+	font-weight: 400;
+	font-size: h.rem(16px);
+	line-height: 1.75;
+    letter-spacing: 0.05em;
+    overflow-wrap: break-word;
+    word-break: break-all;
+    line-break: strict;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+b, strong {
+	font-weight: bold;
+}
+
+small {
+    font-size: 100%;
+}
+
+address, dfn, cite, i, em {
+	font-style: normal;
+}
+
+s {
+	text-decoration: none;
+}
+
+abbr[title] {
+	text-decoration: none;
+	font-style: normal;
+}
+
+ul, ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+dl, dd {
+	margin: 0;
+}
+
+figure {
+	margin: 0;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    vertical-align: bottom;
+}
+
+iframe {
+	vertical-align: bottom;
+}
+
+button {
+    padding: 0;
+    border: none;
+    background-color: transparent;
+}
+
+th, td {
+	padding: 0;
+}
+
+fieldset {
+	margin: 0;
+	padding: 0;
+	border: none;
+}
+
+input {
+	box-sizing: border-box;
+}
+
+textarea {
+	resize: vertical;
+	box-sizing: border-box;
+	vertical-align: bottom;
+}
+
+dialog {
+    padding: 0;
+    border: none;
+}

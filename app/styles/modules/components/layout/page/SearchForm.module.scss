@@ -1,0 +1,64 @@
+@use '../../../../partials/helper' as h;
+
+/* #################################################################################################### SearchForm */
+
+.module {
+    display: block;
+    position: relative;
+    &:global(.Header) {
+        margin-left: 10px;
+    }
+    &:global(.DrawerModal) {
+        margin-top: 1.5em;
+        margin-bottom: 1.5em;
+    }
+}
+
+.input {
+    display: block;
+    height: 40px;
+    padding-right: calc(10px + 40px);
+    padding-left: 10px;
+    border-radius: 0.2em;
+    outline-offset: 0;
+    font-size: h.rem(16px);
+    letter-spacing: 0.05em;
+    &::-webkit-search-cancel-button {
+        display: none;
+    }
+    :global(.Header) & {
+        width: 300px;
+        border: solid 1px currentColor;
+    }
+    :global(.DrawerModal) & {
+        width: 100%;
+        border: solid 1px var(--color-white-3);
+        color: var(--color-black-2);
+        [data-theme="dark"] & {
+            border-color: var(--color-gray-1);
+        }
+    }
+}
+
+.submit {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 0 0.2em 0.2em 0;
+    background-color: var(--color-gray-1);
+    color: var(--color-white-3);
+    :global(.Header) & {
+        border: solid 1px var(--color-gray-1);
+    }
+    :global(.DrawerModal) & {
+        border: solid 1px currentColor;
+        [data-theme="dark"] & {
+            border-color: var(--color-gray-1);
+        }
+    }
+}

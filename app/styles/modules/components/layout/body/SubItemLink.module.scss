@@ -1,0 +1,72 @@
+@use '../../../../partials/helper' as h;
+
+/* #################################################################################################### SubItemLink */
+
+.list {
+	display: flex;
+}
+
+.item {
+    width: 42px;
+    height: 42px;
+	margin: 10px;
+}
+
+.link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: inherit;
+    height: inherit;
+    border-radius: 0.4em;
+    transition: background-color 0.1s ease, box-shadow 0.1s ease;
+    background-color: var(--color-lightgray-2);
+    @include h.safari {
+        transition: none;
+    }
+    @include h.action {
+        box-shadow: 0 0 8px white;
+    }
+    :global(.sketchbook) & {
+        @include h.action {
+            background-color: var(--color-sketchbook);
+        }
+    }
+    :global(.x-twitter) & {
+        @include h.action {
+            background-color: var(--color-x-twitter);
+        }
+    }
+    :global(.rss) & {
+        @include h.action {
+            background-color: var(--color-rss);
+        }
+    }
+}
+
+.icon {
+    :global(.sketchbook) & {
+        width: inherit;
+        height: inherit;
+        transition: fill 0.1s ease;
+        transform: scale(0.85, 0.85);
+        fill: var(--color-lightgray-2);
+        @include h.safari {
+            transition: none;
+        }
+    }
+    :global(.x-twitter) &,
+    :global(.rss) & {
+        color: white;
+        font-size: 32px; // サイズ固定
+    }
+}
+.link {
+    @include h.action {
+        .icon {
+            :global(.sketchbook) & {
+                fill: var(--color-sketchbook);
+            }
+        }
+    }
+}

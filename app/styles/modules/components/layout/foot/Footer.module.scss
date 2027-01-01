@@ -1,0 +1,55 @@
+@use '../../../../partials/helper' as h;
+
+/* #################################################################################################### Footer */
+
+.module {
+	margin-top: 80px;
+	border-top: solid 1px var(--color-lightgray-4);
+    @include h.media(h.$breakPoint_m) {
+        margin-top: 100px;
+    }
+}
+
+.inner {
+    position: relative;
+	padding-top: 20px;
+	padding-bottom: 20px;
+}
+
+.scroll {
+    position: absolute;
+    top: -3em;
+    right: 0;
+    margin: -0.5em;
+    padding: 0.5em;
+	text-decoration: none;
+    font-size: h.rem(16px);
+    cursor: pointer;
+    @include h.media(h.$breakPoint_m) {
+        font-size: h.rem(18px);
+    }
+    @include h.action {
+        text-decoration: underline;
+    }
+}
+
+.icon {
+    margin-right: 0.5em;
+    vertical-align: middle !important; // Font Awesome の既存スタイルを上書きするため
+}
+
+.text {
+	font-size: h.rem(14px);
+    :global(.shift) {
+        display: none;
+        @include h.media(h.$breakPoint_m) {
+            display: inline;
+        }
+    }
+    :global(.link) {
+        text-decoration: none;
+        @include h.action {
+            text-decoration: underline;
+        }
+    }
+}

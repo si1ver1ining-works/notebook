@@ -1,0 +1,78 @@
+@use 'helper' as h;
+
+/* #################################################################################################### ユーティリティ */
+
+/**
+ * コンテナ
+ */
+.u-container {
+    box-sizing: border-box;
+    padding-right: 4%;
+    padding-left: 4%;
+    > [class*="_inner"] { // CSSモジュールの制約に対応
+        max-width: h.$maxContentSize;
+        margin-right: auto;
+        margin-left: auto;
+    }
+}
+
+/**
+ * アクセシブルな非表示（a11y-css-reset）
+ */
+.u-visually-hidden {
+    overflow: hidden !important;
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    clip: rect(0 0 0 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+}
+
+/**
+ * スコットケラムメソッド
+ */
+.u-scott-kellum {
+	display: inline-block;
+	overflow: hidden;
+	text-indent: 100%;
+    font-size: 0;
+	white-space: nowrap;
+}
+
+/**
+ * 入力フォームのリセット
+ */
+.u-reset-form {
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	appearance: none;
+    background: none;
+}
+
+/**
+ * 文末の三点リーダー（一行対応）
+ */
+.u-line-clamp {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/**
+ * 文末の三点リーダー（複数行対応）
+ */
+@for $i from 2 through 4 {
+    .u-multi-clamp-#{$i} {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: $i;
+        line-clamp: $i;
+        overflow: hidden;
+    }
+}

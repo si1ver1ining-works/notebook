@@ -1,0 +1,88 @@
+@use '../../partials/helper' as h;
+
+/* #################################################################################################### メールフォーム */
+
+.module {
+	font-size: var(--font-regular);
+}
+
+.block {
+    &:not(:first-of-type) {
+        margin-top: 1em;
+    }
+}
+
+.label {
+    display: inline-block;
+    margin-bottom: 0.5em;
+}
+
+.input {
+    display: block;
+	width: 100%;
+	height: 2.5em;
+	padding: 10px 15px;
+    border: solid 1px var(--color-gray-2);
+    letter-spacing: 0.05em;
+    &[aria-invalid="true"] {
+        background-color: color-mix(in srgb, var(--color-error) 5%, white);
+        color: color-mix(in srgb, var(--color-black-2) 50%, black);
+    }
+}
+textarea.input { // 要素に対して「&」が使用できないため個別指定
+    height: auto;
+    min-height: 200px;
+}
+
+.error {
+    margin-top: 0.5em;
+    color: var(--color-error);
+}
+
+.submitArea {
+    margin-top: 1.8em;
+}
+
+.submitWrap {
+    display: inline-block;
+}
+
+.submit {
+    position: relative;
+    top: 0;
+    width: 5em;
+    height: 2em;
+    border-radius: 0.2em;
+    transition: filter 0.1s ease;
+    outline-offset: 1px;
+	background-color: color-mix(in srgb, var(--color-notebook) 80%, white);
+    box-shadow: 0 0.2em var(--color-notebook);
+	color: var(--color-white-3);
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    [data-theme="dark"] & {
+        box-shadow: 0 0.2em color-mix(in srgb, var(--color-notebook) 70%, var(--color-black-1));
+        color: var(--color-gray-1);
+    }
+    @include h.action {
+        filter: brightness(1.15);
+    }
+    &:active {
+        top: 0.2em;
+        box-shadow: none;
+    }
+}
+
+.loading {
+    margin-left: 1em;
+}
+
+.result {
+    margin-top: 1em;
+    &:global(.is-success) {
+        color: var(--color-success);
+    }
+    &:global(.is-error) {
+        color: var(--color-error);
+    }
+}

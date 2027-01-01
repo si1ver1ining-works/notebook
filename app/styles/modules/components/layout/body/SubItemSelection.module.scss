@@ -1,0 +1,29 @@
+@use '../../../../partials/helper' as h;
+
+/* #################################################################################################### SubItemSelection */
+
+.link {
+	display: flex;
+    align-items: center;
+	padding: 10px;
+	text-decoration: none;
+	font-size: h.rem(14px);
+    @include h.action {
+        background-color: var(--color-white-1);
+    }
+}
+
+.image {
+	width: 60px;
+    height: 60px;
+    margin-right: 1em;
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.text {
+    flex: 1;
+}

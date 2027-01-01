@@ -1,0 +1,50 @@
+@use '../../../partials/helper' as h;
+
+/* #################################################################################################### post/page */
+
+.title {  
+    padding: 0.4em 0.6em 0.5em;
+    border-bottom: solid 1px var(--color-lightgray-1);
+    border-left: solid 0.4em currentColor;
+    font-weight: 700;
+	font-size: h.rem(20px);
+	line-height: 1.5;
+    @include h.media(h.$breakPoint_m) {
+        font-size: h.rem(24px);
+    }
+}
+
+.content {
+    margin-top: 40px;
+    @include h.media(h.$breakPoint_m) {
+        margin-top: 50px;
+    }
+}
+
+.aside {
+    margin-top: 45px;
+    @include h.media(h.$breakPoint_m) {
+        margin-top: 60px;
+    }
+}
+
+.share { // SNSシェア
+	display: flex;
+}
+
+.comment {
+    margin-top: 25px;
+    @include h.media(h.$breakPoint_m) {
+        margin-top: 30px;
+    }
+}
+
+.commentTitle {
+    margin-bottom: 0.7em;
+    font-weight: 700;
+	font-size: h.rem(22px);
+	line-height: 1.5;
+    @include h.media(h.$breakPoint_m) {
+        font-size: h.rem(24px);
+    }
+}

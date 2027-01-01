@@ -1,0 +1,32 @@
+@use '../../../../partials/helper' as h;
+
+/* #################################################################################################### Body */
+
+.inner {
+    @include h.media(h.$breakPoint_l) {
+        display: flex;
+    }
+}
+
+.main {
+	margin-top: 40px;
+    @include h.media(h.$breakPoint_m) {
+        margin-top: 60px;
+    }
+    @include h.media(h.$breakPoint_l) {
+        flex: 1;
+        min-width: 0; // 付箋ラインクランプ対応
+    }
+    &:has(:global(.home)) {
+        margin-top: 60px;
+        @include h.media(h.$breakPoint_m) {
+            margin-top: 80px;
+        }
+    }
+    &:has(:global(.category), :global(.tag), :global(.search)) {
+        margin-top: 30px;
+        @include h.media(h.$breakPoint_m) {
+            margin-top: 40px;
+        }
+    }
+}
